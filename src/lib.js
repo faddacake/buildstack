@@ -16,7 +16,8 @@ export const AS_OF=`As of ${fmtLong(UPDATED)}`;
 // Record tags (classification only, text unchanged)
 export const tagOf=n=>n.tag?n.tag:/^security/i.test(n.text)?'security':/(pric|\$\d|plan|allowance|billing|subscription)/i.test(n.text)?'pricing':'release';
 export const TAGS={security:'Security',pricing:'Pricing',release:'Release'};
-export const record=NEWS.map(n=>({...n,tag:tagOf(n),id:`${n.date}-${n.tool}`})).sort((a,b)=>b.date.localeCompare(a.date));
+// id is date-tool; a second entry for the same tool on the same date gets -2, -3… so anchors and RSS guids stay unique.
+const _seen={};export const record=NEWS.map(n=>{const k=`${n.date}-${n.tool}`;_seen[k]=(_seen[k]||0)+1;return {...n,tag:tagOf(n),id:_seen[k]>1?`${k}-${_seen[k]}`:k};}).sort((a,b)=>b.date.localeCompare(a.date));
 // Rank history: one snapshot per ruling until ranks change. Add {date,ranks} entries to HISTORY when a ruling moves.
 export const HISTORY={
  'internal-tools':[{date:'2026-11-16',ranks:['retool','lovable','copilot-code','replit','n8n']},{date:'2026-11-23',ranks:['retool','lovable','copilot-code','replit','cursor','n8n']}],
