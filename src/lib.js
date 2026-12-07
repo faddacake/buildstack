@@ -35,4 +35,4 @@ const utm=(url,slot)=>{try{const u=new URL(url);u.searchParams.set('utm_source',
 export const sponsorFor=(slot,useCase)=>{const s=sponsors.find(x=>x.slot===slot&&x.start<=today&&today<=x.end&&(!useCase||!x.useCases?.length||x.useCases.includes(useCase)));return s?{...s,href:utm(s.url,slot)}:null;};
 export const compareSlug=(a,b)=>comparisons.find(c=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a));
 export {tools,useCases,comparisons,toolBy,UPDATED};
-export const lc=s=>/^[A-Z][a-z]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+export const lc=s=>/^[A-Z][a-z]+([\s-]|$)/.test(s)?s[0].toLowerCase()+s.slice(1):s;

@@ -3,9 +3,10 @@ export const abs=(p,site)=>new URL(p,site).href;
 export const breadcrumb=(site,items)=>({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:abs(path,site)}))});
 export const faqLd=faqs=>({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))});
 export const notForSale={q:'Are BuildJury rankings paid placements?',a:'No. BuildJury verdicts are independent and rankings are never for sale. Any sponsored placement is always labeled "Sponsored" and does not affect rank.'};
+const lcs=s=>/^[A-Z][a-z]+([\s-]|$)/.test(s)?s[0].toLowerCase()+s.slice(1):s;
 export const useCaseFaqs=u=>{const l=u.rank.map(s=>toolBy[s]);return [
- {q:`What is the best tool for ${u.short.toLowerCase()} in 2026?`,a:`BuildJury's current #1 for ${u.short.toLowerCase()} is ${l[0].name}: ${l[0].desc} Runners-up: ${l.slice(1,4).map(t=>t.name).join(', ')}.`},
- {q:`What are the main alternatives to ${l[0].name} for ${u.short.toLowerCase()}?`,a:`The other ranked options are ${l.slice(1).map((t,i)=>`#${i+2} ${t.name} (${t.cat})`).join('; ')}.`},
+ {q:`What is the best tool for ${lcs(u.short)} in 2026?`,a:`BuildJury's current #1 for ${lcs(u.short)} is ${l[0].name}: ${l[0].desc} Runners-up: ${l.slice(1,4).map(t=>t.name).join(', ')}.`},
+ {q:`What are the main alternatives to ${l[0].name} for ${lcs(u.short)}?`,a:`The other ranked options are ${l.slice(1).map((t,i)=>`#${i+2} ${t.name} (${t.cat})`).join('; ')}.`},
  {q:'How current is this ranking?',a:`This ranking was last updated on ${UPDATED}. Pricing is only stated when confirmed on the vendor's official pricing page; otherwise we link to the official site.`},
  ...(u.faqs||[]),
  notForSale];};
