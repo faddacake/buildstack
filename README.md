@@ -25,7 +25,7 @@ Edit the `rank` array of the ruling in `src/data.js` and bump `UPDATED`. To show
 `node scripts/og-pages.mjs | python3 scripts/og.py public/og` (needs Python Pillow) regenerates `public/og/*.png` and the PNG icons. Re-run after adding pages or changing ranks, then commit.
 
 ## Placeholders for the owner
-`[EDITOR NAME]` and `[EDITOR BIO…]` (src/lib.js, /about/), `[CONTACT EMAIL @buildjury.com]` (src/lib.js), `[MONTHLY VISITORS]`, `[NEWSLETTER SUBSCRIBERS]`, `[TOP RULINGS]` (/advertise/). `FORM_INBOX` in src/lib.js is the working inbox used by the mailto forms until the buildjury.com mailbox exists. Organization `sameAs` is empty until social profiles exist.
+`[EDITOR NAME]` and `[EDITOR BIO…]` (src/lib.js, /about/), `[MONTHLY VISITORS]`, `[NEWSLETTER SUBSCRIBERS]`, `[TOP RULINGS]` (/advertise/). `CONTACT` and `FORM_INBOX` in src/lib.js are both `buildstack@mail.grokbot.com` (site-wide contact and mailto forms) until the buildjury.com mailbox exists. Organization `sameAs` is empty until social profiles exist.
 
 ## Reports
 `reports/lighthouse/` holds before (live site) and after (redesign, local build) mobile Lighthouse reports.

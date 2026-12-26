@@ -2,7 +2,7 @@
 import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import {sponsorFor,CONTACT,NEWSLETTER,SAMPLE_ISSUE,UPDATED,fmt} from '../lib.js';
-const { title, description, jsonld, crumbs, faqs, reviewed, ogTitle, contact = CONTACT } = Astro.props;
+const { title, description, jsonld, crumbs, faqs, reviewed, ogTitle } = Astro.props;
 const last = crumbs ? crumbs.length - 1 : 0;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogKey = Astro.url.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'__') || 'home';
@@ -55,7 +55,7 @@ const presented = sponsorFor('newsletter');
 </section>
 <footer class="ftr">
 <p><strong>Rankings are never for sale; sponsored placements are always labeled.</strong></p>
-<nav aria-label="Footer"><a href="/methodology/">How we rank</a><a href="/about/">About</a><a href="/advertise/">Advertise</a><a href="/sitemap.xml">Sitemap</a><a href="/llms.txt">llms.txt</a><a href="/news/feed.xml">RSS</a><span>Contact: {contact === CONTACT ? <span class="mono">{CONTACT}</span> : <a class="mono" href={`mailto:${contact}`}>{contact}</a>}</span></nav>
+<nav aria-label="Footer"><a href="/methodology/">How we rank</a><a href="/about/">About</a><a href="/advertise/">Advertise</a><a href="/sitemap.xml">Sitemap</a><a href="/llms.txt">llms.txt</a><a href="/news/feed.xml">RSS</a><span>Contact: <a class="mono" href={`mailto:${CONTACT}`}>{CONTACT}</a></span></nav>
 <p><label>Theme <select id="theme" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></p>
 <p class="small">Your watchlist is stored only in your browser. © 2026 BuildJury · Independent verdicts.</p>
 </footer>

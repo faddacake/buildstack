@@ -3,7 +3,7 @@ import {tools,useCases,comparisons,NEWS,toolBy,UPDATED} from './data.js';
 import sponsors from '../data/sponsors.json';
 export const EDITOR='Ben Harrelson';
 export const EDITOR_BIO='Independent AI builder focused on shipping practical products that generate consistent revenue without outside funding. Medically retired U.S. Marine. Currently exploring agentic systems, AI tooling, and ways to turn real output into sustainable income streams.';
-export const CONTACT='[CONTACT EMAIL @buildjury.com]';
+export const CONTACT='buildstack@mail.grokbot.com';
 // Working inbox used by mailto form actions until the @buildjury.com mailbox exists (owner decision).
 export const FORM_INBOX='buildstack@mail.grokbot.com';
 export const NEWSLETTER='https://buildstacks-newsletter.beehiiv.com';
