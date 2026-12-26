@@ -1,8 +1,8 @@
 ---
-import Base from '../layouts/Base.astro'; import {CONTACT,FORM_INBOX,useCases} from '../lib.js'; import {breadcrumb} from '../seo.js';
+import Base from '../layouts/Base.astro'; import {FORM_INBOX,useCases} from '../lib.js'; import {breadcrumb} from '../seo.js';
 const crumbs=[['Home','/'],['Advertise','/advertise/']];
 ---
-<Base title="Advertise on BuildJury" description="Reach builders, vibe coders and AI creators. Clearly labeled sponsored placements on BuildJury." jsonld={[breadcrumb(Astro.site,crumbs)]} crumbs={crumbs}>
+<Base title="Advertise on BuildJury" description="Reach builders, vibe coders and AI creators. Clearly labeled sponsored placements on BuildJury." jsonld={[breadcrumb(Astro.site,crumbs)]} crumbs={crumbs} contact={FORM_INBOX}>
 <p class="mono small muted">MEDIA KIT</p>
 <h1>Reach builders while they're choosing a tool</h1>
 <p>BuildJury readers are actively choosing AI tools to build with. They arrive on a ruling for the exact job they have, such as an existing codebase, a SaaS MVP or MCP servers.</p>
@@ -18,7 +18,7 @@ const crumbs=[['Home','/'],['Advertise','/advertise/']];
 <section class="qv" aria-labelledby="ind-h"><h2 id="ind-h" style="margin-top:0">Editorial independence</h2><ul>
 <li>Sponsors have no influence on rank or verdicts.</li><li>Every placement is labeled "Sponsored" and never appears inside a ranked list or gets a rank number.</li><li>All sponsor links use <code>rel="sponsored"</code>.</li><li>We reserve the right to refuse any sponsor.</li><li>Sponsored tools are reviewed by the same rules as everyone else.</li></ul></section>
 <h2>Rates on request</h2>
-<p>Email <span class="mono">{CONTACT}</span>, or send the form below (it opens your email app).</p>
+<p>Email <a class="mono" href={`mailto:${FORM_INBOX}`}>{FORM_INBOX}</a>, or send the form below (it opens your email app).</p>
 <form class="form" action={`mailto:${FORM_INBOX}?subject=BuildJury%20sponsorship%20inquiry`} method="post" enctype="text/plain">
 <label>Name<input name="name" required autocomplete="name"/></label>
 <label>Company<input name="company" required autocomplete="organization"/></label>
